@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulab Odontologia</title>
+  
+  <!-- Fonte Oficial da Consulab: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================
+       VARIÁVEIS DE COR (PALETA NEUTRA & TEAL)
+       E VIDRO ULTRA-TRANSLÚCIDO
+       ========================================== */
+    :root {
+      --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      
+      /* Cores Extraídas da Paleta */
+      --color-foreground: #4a494a;         /* Grafite escuro para textos */
+      --color-foreground-muted: #5e5d5e;   /* Grafite médio */
+      --color-foreground-subtle: #838180;  /* Cinza neutro */
+      --color-brand-deep: #026060;        /* Teal / Verde-azulado escuro */
+      --color-brand-primary: #00959b;     /* Teal vibrante */
+      --color-brand-light: rgba(0, 149, 155, 0.12); /* Tom neutro translúcido */
+      --color-background: #f8f9fa;        /* Fundo limpo e suave */
+      --color-whats-green: #25d366;
+      --color-silver-light: #c1c0c0;     /* Prata neutro claro */
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--color-background);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(193, 192, 192, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 149, 155, 0.1) 0px, transparent 50%);
+      color: var(--color-foreground);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-top: 110px;
+    }
+
+    /* ORBES LIQUID GLASS NEUTRAS E ULTRA-FLUIDAS */
+    .glass-bg-blobs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      animation: floatBlobs 20s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      top: -12%;
+      left: 10%;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, #c1c0c0 0%, rgba(0, 149, 155, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .blob-2 {
+      top: 40%;
+      right: -8%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(2, 96, 96, 0.15) 0%, #c1c0c0 40%, rgba(255, 255, 255, 0) 100%);
+      animation-delay: -6s;
+    }
+
+    .blob-3 {
+      bottom: -15%;
+      left: 25%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #e2e8f0 0%, #838180 50%, rgba(0, 149, 155, 0.08) 100%);
+      animation-delay: -12s;
+    }
+
+    @keyframes floatBlobs {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+      100% { transform: translate(-25px, 35px) scale(0.92); }
+    }
+
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ANIMAÇÕES DE ROLAGEM SCROLL REVEAL */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      filter: blur(6px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* SEÇÃO DE IMPACTO REFORÇADA COM EFEITO VIDRO */
+    .hero-impact-wrapper {
+      position: relative;
+      margin: 3.5rem 0;
+      padding: 3.5rem 1.5rem;
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(35px) saturate(180%);
+      -webkit-backdrop-filter: blur(35px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 25px 60px rgba(2, 96, 96, 0.06),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-impact-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(0, 149, 155, 0.12) 0%, rgba(2, 96, 96, 0.04) 60%, transparent 100%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .impact-side-element {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .impact-side-left { left: 2rem; }
+    .impact-side-right { right: 2rem; }
+
+    .impact-orb-glass {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 20px rgba(0, 149, 155, 0.12), inset 0 1px 2px #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatOrbs 6s ease-in-out infinite alternate;
+    }
+
+    .impact-side-right .impact-orb-glass { animation-delay: -3s; }
+
+    .impact-orb-glass svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--color-brand-deep);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .impact-line-glow {
+      width: 2px;
+      height: 60px;
+      background: linear-gradient(180deg, rgba(0, 149, 155, 0) 0%, rgba(0, 149, 155, 0.4) 50%, rgba(0, 149, 155, 0) 100%);
+      border-radius: 999px;
+    }
+
+    @keyframes floatOrbs {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-10px) scale(1.05); }
+    }
+
+    .hero-impact-title {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--color-brand-deep);
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 20px rgba(2, 96, 96, 0.08);
+    }
+
+    .hero-impact-sub {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--color-foreground-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    /* CARDS DE VIDRO ULTRA-TRANSLÚCIDO E NEUTRO */
+    .glass-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(30px) saturate(160%);
+      -webkit-backdrop-filter: blur(30px) saturate(160%);
+      border-radius: 32px;
+      box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.04),
+        0 6px 16px rgba(0, 0, 0, 0.02),
+        inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 2px 0 rgba(193, 192, 192, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.4s ease,
+                  background 0.4s ease;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(0, 149, 155, 0.25) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glass-tag {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--color-brand-deep);
+      font-size: 0.825rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    /* HEADER APPLE LIQUID GLASS NEUTRO */
+    .apple-header {
+      position: fixed;
+      top: 0.75rem;
+      left: 1rem;
+      right: 1rem;
+      height: 80px;
+      z-index: 9999;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: saturate(180%) blur(30px);
+      -webkit-backdrop-filter: saturate(180%) blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.04),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    }
+
+    .apple-nav-container {
+      width: 100%;
+      height: 100%;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .apple-logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+      opacity: 0.95;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .apple-logo:hover img { transform: scale(1.04); }
+
+    .apple-nav-menu {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0;
+      height: 100%;
+    }
+
+    .apple-glass-pill {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 40px;
+      width: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px) saturate(190%);
+      -webkit-backdrop-filter: blur(20px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 1);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-50%);
+      transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      z-index: 1;
+    }
+
+    .apple-nav-link {
+      position: relative;
+      z-index: 2;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-foreground-muted);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+    }
+
+    .apple-nav-link:hover, .apple-nav-link.active {
+      color: var(--color-brand-deep);
+      transform: scale(1.05);
+    }
+
+    .glass-btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      background: rgba(2, 96, 96, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--color-brand-deep);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03), inset 0 1px 1.5px rgba(255, 255, 255, 0.9);
+      transition: all 0.25s ease;
+    }
+
+    .glass-btn-cta:hover {
+      background: rgba(2, 96, 96, 0.14);
+      border-color: rgba(255, 255, 255, 1);
+      transform: scale(1.03);
+    }
+
+    .whatsapp-icon-mini {
+      width: 18px !important;
+      height: 18px !important;
+      fill: var(--color-brand-deep);
+    }
+
+    /* HERO SECTION */
+    .hero-card {
+      padding: 3.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      color: var(--color-foreground);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--color-brand-deep), var(--color-brand-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      color: var(--color-foreground-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.8rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.925rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(135deg, var(--color-brand-deep), var(--color-brand-primary));
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(2, 96, 96, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-btn-primary:hover {
+      background: linear-gradient(135deg, #014747, #007d82);
+      transform: translateY(-2px);
+    }
+
+    .glass-btn-secondary {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(15px);
+      color: var(--color-foreground);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateY(-2px);
+    }
+
+    .glass-img-wrapper {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
+
+    .glass-img-wrapper img {
+      width: 100%;
+      display: block;
+    }
+
+    /* DIFERENCIAIS */
+    .diferenciais-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .diferenciais-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .glass-pill-item {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02), inset 0 1px 1.5px rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-foreground-muted);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-pill-item:hover {
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .section-padding {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      color: var(--color-foreground);
+    }
+
+    .section-subtitle {
+      color: var(--color-foreground-subtle);
+      font-size: 0.95rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* CARDS DE TRATAMENTO COM FLIP 3D */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      height: 380px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 14px 35px rgba(0, 0, 0, 0.05),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+    }
+
+    .flip-card-front {
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .card-img-overlay {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(248, 249, 250, 0.85) 45%, rgba(255, 255, 255, 0.98) 100%);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      padding: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .card-info h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-foreground);
+      margin-bottom: 0.2rem;
+    }
+
+    .card-info p {
+      font-size: 0.8rem;
+      color: var(--color-foreground-muted);
+      line-height: 1.3;
+    }
+
+    .btn-circle-arrow {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: var(--color-brand-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 149, 155, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .flip-card:hover .btn-circle-arrow { transform: scale(1.12) rotate(15deg); }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(30px);
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .flip-card-back h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-brand-deep);
+    }
+
+    .flip-card-back p {
+      color: var(--color-foreground-muted);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .btn-card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: var(--color-brand-deep);
+      color: #ffffff;
+      font-size: 0.825rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(2, 96, 96, 0.2);
+    }
+
+    /* LABORATORIO INTEGRADO */
+    .lab-card {
+      padding: 3.5rem;
+      margin: 3rem 0;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .lab-media {
+      margin-bottom: 1.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.05);
+    }
+
+    .lab-media img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lab-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+      color: var(--color-foreground);
+    }
+
+    .lab-desc {
+      color: var(--color-foreground-muted);
+      font-size: 0.975rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .lab-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--color-brand-deep), var(--color-brand-primary));
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.85rem 1.8rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 149, 155, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-cyan:hover {
+      background: linear-gradient(135deg, #014747, #007d82);
+      transform: translateY(-2px);
+    }
+
+    .btn-whats-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      color: var(--color-foreground);
+      font-weight: 600;
+      padding: 0.85rem 1.8rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s ease;
+    }
+
+    .btn-whats-white:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-whats-white svg {
+      width: 20px;
+      height: 20px;
+      fill: #25d366;
+    }
+
+    .lab-benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .glass-benefit-pill {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.1rem 1.5rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-benefit-pill:hover {
+      background: rgba(255, 255, 255, 0.72);
+      transform: translateX(6px);
+    }
+
+    .benefit-num-circle {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, var(--color-silver-light));
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: var(--color-brand-deep);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .benefit-text {
+      color: var(--color-foreground-muted);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* QUEM SOMOS */
+    .quem-somos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      padding: 3.5rem;
+      margin: 3rem 0;
+    }
+
+    .quem-somos-content h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--color-foreground);
+      margin-bottom: 1.5rem;
+      line-height: 1.25;
+    }
+
+    .quem-somos-content p {
+      color: var(--color-foreground-muted);
+      font-size: 0.975rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .placeholder-glass-box {
+      width: 100%;
+      height: 320px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-foreground-subtle);
+      gap: 12px;
+    }
+
+    .placeholder-glass-box svg {
+      width: 44px;
+      height: 44px;
+      stroke: var(--color-foreground-subtle);
+      stroke-width: 1.5;
+    }
+
+    /* PROFISSIONAIS */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .team-card { padding: 1.75rem; }
+    .team-card h3 { font-size: 1.15rem; margin-bottom: 0.35rem; color: var(--color-foreground); }
+    .team-card .role { color: var(--color-brand-deep); font-weight: 600; font-size: 0.85rem; }
+
+    /* FAQ (PERGUNTAS FREQUENTES) */
+    .faq-section-wrapper {
+      padding: 3rem 0;
+      margin: 2rem 0;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .faq-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+      font-weight: 700;
+      color: var(--color-foreground);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .faq-sub {
+      color: var(--color-foreground-subtle);
+      font-size: 0.95rem;
+    }
+
+    .faq-container-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .faq-tabs-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .faq-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--color-foreground-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      white-space: nowrap;
+    }
+
+    .faq-tab-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-brand-primary);
+      stroke-width: 1.75;
+      fill: none;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateX(4px);
+      color: var(--color-brand-deep);
+    }
+
+    .faq-tab-btn.active {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 1);
+      color: var(--color-brand-deep);
+      box-shadow: 0 8px 20px rgba(0, 149, 155, 0.12), inset 0 1px 2px #fff;
+    }
+
+    .faq-tab-btn.active svg { transform: scale(1.1); }
+
+    .faq-accordion-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(25px) saturate(170%);
+      -webkit-backdrop-filter: blur(25px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+      overflow: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-size: 0.975rem;
+      font-weight: 700;
+      color: var(--color-foreground);
+      cursor: pointer;
+      font-family: var(--font-primary);
+    }
+
+    .faq-toggle-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      background: rgba(0, 149, 155, 0.15);
+      color: var(--color-brand-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item.open .faq-toggle-icon {
+      background: var(--color-brand-deep);
+      color: #ffffff;
+      transform: rotate(180deg);
+    }
+
+    .faq-answer-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1.5rem;
+      color: var(--color-foreground-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease;
+    }
+
+    .faq-item.open .faq-answer-content {
+      max-height: 300px;
+      padding: 0 1.5rem 1.25rem 1.5rem;
+    }
+
+    /* DEPOIMENTOS GOOGLE REVIEWS */
+    .depoimentos-section {
+      text-align: center;
+      padding: 3.5rem 2rem;
+      margin: 3rem 0;
+    }
+
+    .google-star-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(0, 149, 155, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 149, 155, 0.1);
+    }
+
+    .google-star-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--color-brand-primary);
+    }
+
+    .depoimentos-title {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--color-foreground);
+    }
+
+    .depoimentos-sub {
+      color: var(--color-foreground-subtle);
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-google-reviews {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: var(--color-foreground);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .btn-google-reviews:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    /* LOCALIZAÇÃO & GOOGLE MAPS */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      padding: 3.5rem;
+      margin: 3rem 0;
+    }
+
+    .location-info h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--color-foreground);
+    }
+
+    .address-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-foreground-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .address-line svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--color-brand-primary);
+      stroke-width: 2;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .maps-frame-container {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05);
+      height: 300px;
+    }
+
+    .maps-frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .cta-banner {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      margin: 3rem 0;
+      background: radial-gradient(circle at center, rgba(193, 192, 192, 0.25) 0%, rgba(255, 255, 255, 0.28) 100%);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      margin-bottom: 1.5rem;
+      color: var(--color-foreground);
+    }
+
+    .glass-footer {
+      margin-top: 3.5rem;
+      padding: 1.75rem 0;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.6);
+      color: var(--color-foreground-subtle);
+      font-size: 0.825rem;
+    }
+
+    /* BOTÃO ASSISTENTE FLUTUANTE WHATSAPP LIQUID GLASS */
+    .whatsapp-assistant-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10000;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .assistant-glass-halo {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(37, 211, 102, 0.28), rgba(0, 149, 155, 0.2));
+      filter: blur(14px);
+      animation: glassPulse 3s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .assistant-glass-body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      height: 52px;
+      padding: 0 1.35rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.05),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .whatsapp-assistant-icon {
+      width: 22px;
+      height: 22px;
+      fill: var(--color-whats-green);
+      filter: drop-shadow(0 2px 4px rgba(37, 211, 102, 0.3));
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .assistant-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+    }
+
+    .whatsapp-assistant-btn:hover .assistant-glass-body {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 1);
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    @keyframes glassPulse {
+      0% { transform: scale(0.95); opacity: 0.4; }
+      50% { transform: scale(1.25); opacity: 0.85; }
+      100% { transform: scale(0.95); opacity: 0.4; }
+    }
+
+    /* ==========================================
+       RESPONSIVIDADE AJUSTADA PARA DISPOSITIVOS MÓVEIS (MOBILE)
+       ========================================== */
+    @media (max-width: 992px) {
+      body {
+        padding-top: 95px;
+      }
+
+      .page-container {
+        padding: 0 1rem;
+      }
+
+      .apple-header {
+        top: 0.5rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        height: 68px;
+      }
+
+      .apple-nav-container {
+        padding: 0 1.25rem;
+      }
+
+      .apple-logo img {
+        height: 34px;
+      }
+
+      .apple-nav-menu {
+        display: none;
+      }
+
+      .glass-btn-cta {
+        height: 38px;
+        padding: 0 14px;
+        font-size: 0.8rem;
+      }
+
+      .hero-card {
+        padding: 2rem 1.25rem;
+        border-radius: 28px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .glass-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .impact-side-element {
+        display: none;
+      }
+
+      .hero-impact-wrapper {
+        padding: 2.5rem 1.25rem;
+        border-radius: 28px;
+        margin: 2.5rem 0;
+      }
+
+      .lab-card, .quem-somos-grid, .location-grid {
+        padding: 2rem 1.25rem;
+        border-radius: 28px;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .lab-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-cyan, .btn-whats-white {
+        justify-content: center;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* FAQ Ajustado no Mobile */
+      .faq-container-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .faq-tabs-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .faq-tab-btn {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+
+      .faq-question-btn {
+        padding: 1.1rem 1.25rem;
+        font-size: 0.925rem;
+      }
+
+      .faq-answer-content {
+        font-size: 0.875rem;
+      }
+
+      /* Botão Flutuante Ajustado para Telas Pequenas */
+      .whatsapp-assistant-btn {
+        bottom: 1.25rem;
+        right: 1.25rem;
+      }
+
+      .assistant-label {
+        display: none;
+      }
+
+      .assistant-glass-body {
+        padding: 0;
+        width: 52px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND DECORATIVO LIQUID GLASS NEUTRO -->
+  <div class="glass-bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- HEADER LIQUID GLASS -->
+  <header class="apple-header">
+    <div class="apple-nav-container">
+      <a href="/" class="apple-logo" aria-label="Consulab — início">
+        <img src="https://tactile-harmony.lovable.app/__l5e/assets-v1/2b735025-1d30-4762-ba08-a692631fd5e0/logo_consulab_header_e_footer.png" alt="Consulab Odontologia">
+      </a>
+
+      <nav aria-label="Navegação principal" class="apple-nav-menu" id="appleNav">
+        <div class="apple-glass-pill" id="applePill"></div>
+        <a href="#tratamentos" class="apple-nav-link">Tratamentos</a>
+        <a href="#laboratorio" class="apple-nav-link">Laboratório</a>
+        <a href="#quem-somos" class="apple-nav-link">Quem somos</a>
+        <a href="#profissionais" class="apple-nav-link">Profissionais</a>
+        <a href="#faq" class="apple-nav-link">Perguntas</a>
+      </nav>
+
+      <a href="https://wa.me/5547999894060" target="_blank" rel="noopener noreferrer" class="glass-btn-cta">
+        <svg viewBox="0 0 92.07 92.08" aria-hidden="true" class="whatsapp-icon-mini" fill="currentColor">
+          <path d="M92.07 42.8v5.75l-.15.73c-.74 10.04-4.83 19.44-11.62 26.88-14.45 15.59-37.18 19.74-55.98 9.56L.36 92.08H0l6.51-23.63C1.55 59.89-.44 50 .7 40.1s5.5-19.08 12.52-26.17C26.98.06 48.37-4.11 66.1 4.41c4.75 2.28 9.06 5.28 12.69 9.02 7.83 8.06 12.54 18.29 13.28 29.38ZM25.51 77.33C32 81.5 39.2 83.57 46.76 83.48c10.66-.21 20.7-4.79 27.87-12.62 5.98-6.53 9.37-14.88 9.74-23.73.91-21.65-16.52-39.62-38.16-39.58-9.72.02-18.99 3.63-26.03 10.31-13.64 13.13-16.08 33.5-5.27 49.2l-3.85 14z"></path>
+          <path d="m59.52 51.51 7.28 3.47c.85.1 2.24.42 2.54 1.35.45 1.37 0 2.89-.33 4.23-.29 1.21-.8 2.29-1.73 3.14-1.61 1.48-3.51 2.72-5.69 3.26-2.35.58-4.9.57-7.24-.12-3.25-.96-6.29-2.15-9.31-3.63-6.69-3.28-11.53-8.71-16.12-14.45-3.52-4.4-6.93-10.23-5.77-15.91.61-3 2.25-5.82 4.61-7.75 1.19-.97 2.83-.65 4.23-.69 1.1-.04 2.03.28 2.49 1.38l3.82 9.08c.34.8.43 1.53-.05 2.32-.84 1.39-1.86 2.65-2.95 3.85-.6.66-.72 1.38-.26 2.14 3.95 6.49 8.58 10.74 15.67 13.64.63.26 1.57.55 2.11-.04 1.58-1.73 2.92-3.49 4.43-5.33.38-.47 1.67-.23 2.27.06"></path>
+        </svg>
+        <span>Agendar avaliação</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- HERO SECTION -->
+    <section class="glass-card hero-card reveal-on-scroll">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="glass-tag">Clínica Odontológica + Laboratório Próprio</div>
+          <h1 class="hero-title">Nossa família <span class="text-gradient">cuidando da sua.</span></h1>
+          <p class="hero-description">Odontologia em Itapema, com diferentes áreas de atendimento e laboratório próprio de prótese integrados na mesma estrutura.</p>
+          <div class="hero-actions">
+            <a href="https://wa.me/5547999894060" target="_blank" class="glass-btn glass-btn-primary">Agendar uma avaliação</a>
+            <a href="#tratamentos" class="glass-btn glass-btn-secondary">Conhecer tratamentos</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="glass-img-wrapper">
+            <img src="https://tactile-harmony.lovable.app/__l5e/assets-v1/7c56a4aa-303f-4425-b3a9-b2fcf8805106/imagem_hero_consulab.jpg" alt="Atendimento Consulab">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="diferenciais-section reveal-on-scroll">
+      <div class="diferenciais-grid">
+        <div class="glass-pill-item">Clínica e laboratório em uma estrutura integrada</div>
+        <div class="glass-pill-item">Etapas clínicas e protéticas acompanhadas mais de perto</div>
+        <div class="glass-pill-item">Comunicação direta entre consultório e laboratório</div>
+        <div class="glass-pill-item">Profissionais de diferentes áreas odontológicas</div>
+        <div class="glass-pill-item">Avaliação inicial sem cobrança</div>
+        <div class="glass-pill-item">Em Itapema desde 2023</div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE IMPACTO REVELAÇÃO -->
+    <section class="hero-impact-wrapper reveal-on-scroll">
+      <div class="impact-side-element impact-side-left">
+        <div class="impact-orb-glass">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="impact-line-glow"></div>
+      </div>
+
+      <div class="impact-side-element impact-side-right">
+        <div class="impact-orb-glass">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="impact-line-glow"></div>
+      </div>
+
+      <h2 class="hero-impact-title">ESPECIALISTAS &amp; PRECISÃO</h2>
+      <p class="hero-impact-sub">A união perfeita entre o atendimento odontológico humanizado e a tecnologia rápida do laboratório próprio.</p>
+    </section>
+
+    <!-- TRATAMENTOS -->
+    <section id="tratamentos" class="section-padding">
+      <div class="section-header reveal-on-scroll">
+        <span class="glass-tag">Tratamentos</span>
+        <h2 class="section-title">Tratamentos odontológicos para diferentes necessidades</h2>
+        <p class="section-subtitle">Clique em qualquer card para ver a explicação detalhada de cada procedimento.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 1. Prótese protocolo -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_protese_protocolo.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Prótese protocolo</h3>
+                  <p>Reabilitação fixa sobre implantes.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Prótese protocolo</h3>
+              <p>Reabilitação fixa total sobre implantes com altíssima precisão estética e estabilidade mastigatória, devolvendo a confiança ao sorrir.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Protese%20Protocolo" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Próteses dentárias -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_proteses_dentarias.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Próteses dentárias</h3>
+                  <p>Soluções para recuperar função e estética.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Próteses dentárias</h3>
+              <p>Tratamentos sob medida produzidos diretamente no nosso laboratório próprio para devolver firmeza e a aparência natural dos dentes.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Protese%20Dentaria" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Implantes dentários -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_implante.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Implantes dentários</h3>
+                  <p>Reposicione dentes com planejamento digital.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Implantes dentários</h3>
+              <p>Substituição segura e definitiva de dentes ausentes com técnicas modernas e planejamento guiado por computador.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Implantes" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Facetas -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_facetas.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Facetas</h3>
+                  <p>Harmonização completa do sorriso.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Facetas</h3>
+              <p>Transformação estética com lâminas de porcelana ou resina de alta resistência para ajustar cor, formato e proporção dos dentes.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Facetas" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Clareamento dental -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_clareamento_dental.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Clareamento dental</h3>
+                  <p>Clareamento seguro acompanhado por especialista.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Clareamento dental</h3>
+              <p>Técnicas de clareamento de alta eficácia com supervisão profissional contínua para renovar a tonalidade e o brilho do seu sorriso.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Clareamento" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Ortodontia -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_ortodontia.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Ortodontia</h3>
+                  <p>Alinhamento dentário e correção da mordida.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Ortodontia</h3>
+              <p>Correção funcional e estética do posicionamento dos dentes para adultos e crianças com aparelhos fixos ou alinhadores estéticos.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Ortodontia" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Tratamento de canal -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_tratamento_de_canal.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Tratamento de canal</h3>
+                  <p>Cuidado e preservação da saúde interna.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Tratamento de canal</h3>
+              <p>Alívio imediato da dor e eliminação de infecções, preservando a estrutura natural do dente com máxima proteção.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Tratamento%20de%20Canal" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Limpeza dentária -->
+        <div class="flip-card reveal-on-scroll" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front" style="background-image: url('card_limpeza_dentaria.jpg');">
+              <div class="card-img-overlay">
+                <div class="card-info">
+                  <h3>Limpeza dentária</h3>
+                  <p>Prevenção e manutenção da saúde bucal.</p>
+                </div>
+                <div class="btn-circle-arrow">↗</div>
+              </div>
+            </div>
+            <div class="flip-card-back">
+              <h3>Limpeza dentária</h3>
+              <p>Profilaxia completa com remoção de placa bacteriana, tártaro e polimento para manter gengivas e dentes sempre saudáveis.</p>
+              <a href="https://wa.me/5547999894060?text=Quero%20agendar%20Limpeza" target="_blank" onclick="event.stopPropagation();" class="btn-card-cta">Agendar WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABORATORIO INTEGRADO -->
+    <section id="laboratorio" class="glass-card lab-card reveal-on-scroll">
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="lab-media">
+            <img src="imagem_laboratorio.jpg" alt="Ajuste de prótese dentária no laboratório da Consulab">
+          </div>
+          <span class="glass-tag">Laboratório Integrado</span>
+          <h2 class="lab-title">Um laboratório dentro da clínica muda muita coisa no processo.</h2>
+          <p class="lab-desc">Parte da produção protética acontece dentro da própria Consulab. Com menos intermediação entre clínica e laboratório, etapas, ajustes e decisões podem acontecer de forma mais direta.</p>
+          <p class="lab-desc">Isso ajuda a tornar o processo protético mais enxuto e próximo, do planejamento à execução.</p>
+          
+          <div class="lab-actions">
+            <a href="#laboratorio" class="btn-cyan">Conheça o laboratório</a>
+            <a href="https://wa.me/5547999894060" target="_blank" rel="noopener noreferrer" class="btn-whats-white">
+              <svg viewBox="0 0 92.07 92.08" aria-hidden="true" fill="currentColor">
+                <path d="M92.07 42.8v5.75l-.15.73c-.74 10.04-4.83 19.44-11.62 26.88-14.45 15.59-37.18 19.74-55.98 9.56L.36 92.08H0l6.51-23.63C1.55 59.89-.44 50 .7 40.1s5.5-19.08 12.52-26.17C26.98.06 48.37-4.11 66.1 4.41c4.75 2.28 9.06 5.28 12.69 9.02 7.83 8.06 12.54 18.29 13.28 29.38ZM25.51 77.33C32 81.5 39.2 83.57 46.76 83.48c10.66-.21 20.7-4.79 27.87-12.62 5.98-6.53 9.37-14.88 9.74-23.73.91-21.65-16.52-39.62-38.16-39.58-9.72.02-18.99 3.63-26.03 10.31-13.64 13.13-16.08 33.5-5.27 49.2l-3.85 14z"></path>
+                <path d="m59.52 51.51 7.28 3.47c.85.1 2.24.42 2.54 1.35.45 1.37 0 2.89-.33 4.23-.29 1.21-.8 2.29-1.73 3.14-1.61 1.48-3.51 2.72-5.69 3.26-2.35.58-4.9.57-7.24-.12-3.25-.96-6.29-2.15-9.31-3.63-6.69-3.28-11.53-8.71-16.12-14.45-3.52-4.4-6.93-10.23-5.77-15.91.61-3 2.25-5.82 4.61-7.75 1.19-.97 2.83-.65 4.23-.69 1.1-.04 2.03.28 2.49 1.38l3.82 9.08c.34.8.43 1.53-.05 2.32-.84 1.39-1.86 2.65-2.95 3.85-.6.66-.72 1.38-.26 2.14 3.95 6.49 8.58 10.74 15.67 13.64.63.26 1.57.55 2.11-.04 1.58-1.73 2.92-3.49 4.43-5.33.38-.47 1.67-.23 2.27.06"></path>
+              </svg>
+              <span>Falar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lab-benefits-list">
+          <div class="glass-benefit-pill">
+            <span class="benefit-num-circle">1</span>
+            <span class="benefit-text">Menos etapas externas no processo protético</span>
+          </div>
+          <div class="glass-benefit-pill">
+            <span class="benefit-num-circle">2</span>
+            <span class="benefit-text">Contato direto entre clínica e laboratório</span>
+          </div>
+          <div class="glass-benefit-pill">
+            <span class="benefit-num-circle">3</span>
+            <span class="benefit-text">Ajustes acompanhados mais de perto</span>
+          </div>
+          <div class="glass-benefit-pill">
+            <span class="benefit-num-circle">4</span>
+            <span class="benefit-text">Produção dentro da própria estrutura</span>
+          </div>
+          <div class="glass-benefit-pill">
+            <span class="benefit-num-circle">5</span>
+            <span class="benefit-text">Mais agilidade quando o caso permite</span>
+          </div>
+          <div class="glass-benefit-pill">
+            <span class="benefit-num-circle">6</span>
+            <span class="benefit-text">Estrutura própria que ajuda a tornar o processo mais econômico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (PERGUNTAS FREQUENTES) -->
+    <section id="faq" class="faq-section-wrapper reveal-on-scroll">
+      <div class="faq-header">
+        <span class="glass-tag">FAQ</span>
+        <h2 class="faq-title">Perguntas que aparecem antes de marcar uma avaliação</h2>
+        <p class="faq-sub">Escolha um tema para encontrar as respostas mais próximas da sua dúvida.</p>
+      </div>
+
+      <div class="faq-container-grid">
+        <div class="faq-tabs-menu">
+          <button class="faq-tab-btn active">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            <span>Atendimento</span>
+          </button>
+          <button class="faq-tab-btn">
+            <svg viewBox="0 0 24 24"><path d="M6 3v12"/><path d="M18 3v12"/><path d="M6 15a6 6 0 0 0 12 0"/><line x1="12" y1="21" x2="12" y2="15"/></svg>
+            <span>Laboratório</span>
+          </button>
+          <button class="faq-tab-btn">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Tratamentos</span>
+          </button>
+          <button class="faq-tab-btn">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Pagamento</span>
+          </button>
+          <button class="faq-tab-btn">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Estrutura e equipe</span>
+          </button>
+          <button class="faq-tab-btn">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Localização</span>
+          </button>
+        </div>
+
+        <div class="faq-accordion-container">
+          <div class="faq-item open">
+            <button class="faq-question-btn">
+              <span>Como funciona a primeira avaliação?</span>
+              <span class="faq-toggle-icon">−</span>
+            </button>
+            <div class="faq-answer-content">
+              A primeira avaliação é o momento de entender a necessidade do paciente e verificar quais caminhos podem ser considerados para o caso.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn">
+              <span>A avaliação inicial tem cobrança?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-content">
+              Não, a consulta inicial de avaliação na Consulab não possui cobrança.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn">
+              <span>Preciso saber qual tratamento quero antes de marcar?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-content">
+              Não é necessário. Nossos dentistas especialistas analisarão a sua saúde bucal e indicarão as melhores opções.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn">
+              <span>Posso tirar dúvidas antes de agendar?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-content">
+              Com certeza! Você pode falar com a nossa equipe via WhatsApp para esclarecer qualquer dúvida inicial antes do seu agendamento.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn">
+              <span>A clínica atende diferentes áreas da odontologia?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-content">
+              Sim, reunimos especialistas em Implantodontia, Prótese, Ortodontia, Estética Dental e Endodontia em uma mesma estrutura.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn">
+              <span>Preciso levar algum exame na primeira avaliação?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer-content">
+              Se você já tiver exames recentes ou radiografias, pode trazê-los. Caso não tenha, realizaremos as orientações necessárias durante a consulta.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEM SOMOS -->
+    <section id="quem-somos" class="glass-card quem-somos-grid reveal-on-scroll">
+      <div class="quem-somos-content">
+        <span class="glass-tag">Quem Somos</span>
+        <h2>Consulab, em Itapema desde 2023.</h2>
+        <p>A Consulab está em Morretes e reúne diferentes áreas da odontologia com laboratório próprio de prótese.</p>
+        <p>Essa estrutura aproxima o atendimento clínico da produção protética e permite acompanhar internamente etapas que, em muitos tratamentos, dependem da comunicação entre consultório e laboratório.</p>
+        <p>Por trás dessa estrutura estão profissionais que cuidam de diferentes partes do processo, cada um dentro da sua área de atuação.</p>
+      </div>
+      <div class="quem-somos-media">
+        <div class="placeholder-glass-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Imagem a ser fornecida</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFISSIONAIS -->
+    <section id="profissionais" class="section-padding">
+      <div class="section-header reveal-on-scroll">
+        <span class="glass-tag">Equipe</span>
+        <h2 class="section-title">Quem faz parte da Consulab</h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="glass-card team-card reveal-on-scroll">
+          <h3>Dra. Marina Alves</h3>
+          <p class="role">Implantodontia e Reabilitação Oral</p>
+        </div>
+        <div class="glass-card team-card reveal-on-scroll">
+          <h3>Dr. Rafael Lima</h3>
+          <p class="role">Prótese Dentária</p>
+        </div>
+        <div class="glass-card team-card reveal-on-scroll">
+          <h3>Dra. Helena Duarte</h3>
+          <p class="role">Odontologia Estética e Clareamento</p>
+        </div>
+        <div class="glass-card team-card reveal-on-scroll">
+          <h3>Dr. Bruno Teixeira</h3>
+          <p class="role">Laboratório de Prótese (TPD)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="glass-card depoimentos-section reveal-on-scroll">
+      <div class="google-star-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <span class="glass-tag">Depoimentos</span>
+      <h2 class="depoimentos-title">O que os pacientes dizem sobre a Consulab</h2>
+      <p class="depoimentos-sub">Avaliações publicadas no Google, exibidas diretamente pela integração oficial.</p>
+      <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-google-reviews">
+        <span>Ver avaliações no Google</span>
+      </a>
+    </section>
+
+    <!-- LOCALIZAÇÃO & GOOGLE MAPS -->
+    <section class="glass-card location-grid reveal-on-scroll">
+      <div class="location-info">
+        <span class="glass-tag">Localização</span>
+        <h2>Onde estamos</h2>
+        <div class="address-line">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>R. 428, 428 - Morretes, Itapema - SC, CEP 88220-000</span>
+        </div>
+        <a href="https://wa.me/5547999894060" target="_blank" class="glass-btn glass-btn-secondary">
+          <svg viewBox="0 0 92.07 92.08" aria-hidden="true" class="whatsapp-icon-mini" fill="currentColor" style="margin-right: 8px;">
+            <path d="M92.07 42.8v5.75l-.15.73c-.74 10.04-4.83 19.44-11.62 26.88-14.45 15.59-37.18 19.74-55.98 9.56L.36 92.08H0l6.51-23.63C1.55 59.89-.44 50 .7 40.1s5.5-19.08 12.52-26.17C26.98.06 48.37-4.11 66.1 4.41c4.75 2.28 9.06 5.28 12.69 9.02 7.83 8.06 12.54 18.29 13.28 29.38ZM25.51 77.33C32 81.5 39.2 83.57 46.76 83.48c10.66-.21 20.7-4.79 27.87-12.62 5.98-6.53 9.37-14.88 9.74-23.73.91-21.65-16.52-39.62-38.16-39.58-9.72.02-18.99 3.63-26.03 10.31-13.64 13.13-16.08 33.5-5.27 49.2l-3.85 14z"></path>
+          </svg>
+          <span>Agendar atendimento</span>
+        </a>
+      </div>
+      <div class="maps-frame-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3550.082728956965!2d-48.6185!3d-27.1432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDA4JzM1LjUiUyA0OMKwMzcnMDYuNiJX!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- BANNER CTA FINAL -->
+    <section class="glass-card cta-banner reveal-on-scroll">
+      <h2>Seu sorriso pode começar um novo capítulo aqui.</h2>
+      <a href="https://wa.me/5547999894060" target="_blank" class="glass-btn glass-btn-primary">Falar com a Consulab</a>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass-footer">
+    <div class="page-container">
+      <p>© 2026 Consulab Odontologia · Morretes, Itapema - SC</p>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE ASSISTENTE WHATSAPP -->
+  <a href="https://wa.me/5547999894060?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="whatsapp-assistant-btn" 
+     aria-label="Falar com assistente no WhatsApp">
+    <div class="assistant-glass-halo"></div>
+    <div class="assistant-glass-body">
+      <svg viewBox="0 0 92.07 92.08" aria-hidden="true" class="whatsapp-assistant-icon" fill="currentColor">
+        <path d="M92.07 42.8v5.75l-.15.73c-.74 10.04-4.83 19.44-11.62 26.88-14.45 15.59-37.18 19.74-55.98 9.56L.36 92.08H0l6.51-23.63C1.55 59.89-.44 50 .7 40.1s5.5-19.08 12.52-26.17C26.98.06 48.37-4.11 66.1 4.41c4.75 2.28 9.06 5.28 12.69 9.02 7.83 8.06 12.54 18.29 13.28 29.38ZM25.51 77.33C32 81.5 39.2 83.57 46.76 83.48c10.66-.21 20.7-4.79 27.87-12.62 5.98-6.53 9.37-14.88 9.74-23.73.91-21.65-16.52-39.62-38.16-39.58-9.72.02-18.99 3.63-26.03 10.31-13.64 13.13-16.08 33.5-5.27 49.2l-3.85 14z"></path>
+        <path d="m59.52 51.51 7.28 3.47c.85.1 2.24.42 2.54 1.35.45 1.37 0 2.89-.33 4.23-.29 1.21-.8 2.29-1.73 3.14-1.61 1.48-3.51 2.72-5.69 3.26-2.35.58-4.9.57-7.24-.12-3.25-.96-6.29-2.15-9.31-3.63-6.69-3.28-11.53-8.71-16.12-14.45-3.52-4.4-6.93-10.23-5.77-15.91.61-3 2.25-5.82 4.61-7.75 1.19-.97 2.83-.65 4.23-.69 1.1-.04 2.03.28 2.49 1.38l3.82 9.08c.34.8.43 1.53-.05 2.32-.84 1.39-1.86 2.65-2.95 3.85-.6.66-.72 1.38-.26 2.14 3.95 6.49 8.58 10.74 15.67 13.64.63.26 1.57.55 2.11-.04 1.58-1.73 2.92-3.49 4.43-5.33.38-.47 1.67-.23 2.27.06"></path>
+      </svg>
+      <span class="assistant-label">Agendar WhatsApp</span>
+    </div>
+  </a>
+
+  <!-- SCRIPT DE REVELAÇÃO E INTERAÇÃO -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Pílula de navegação Apple
+      const appleNav = document.getElementById('appleNav');
+      const applePill = document.getElementById('applePill');
+      const navLinks = document.querySelectorAll('.apple-nav-link');
+
+      if (appleNav && applePill) {
+        function movePillTo(element) {
+          if (!element) return;
+          const navRect = appleNav.getBoundingClientRect();
+          const linkRect = element.getBoundingClientRect();
+
+          const left = linkRect.left - navRect.left;
+          const width = linkRect.width;
+
+          applePill.style.left = `${left}px`;
+          applePill.style.width = `${width}px`;
+          applePill.style.opacity = '1';
+        }
+
+        navLinks.forEach(link => {
+          link.addEventListener('mouseenter', (e) => movePillTo(e.target));
+          link.addEventListener('click', (e) => {
+            navLinks.forEach(l => l.classList.remove('active'));
+            e.target.classList.add('active');
+          });
+        });
+
+        appleNav.addEventListener('mouseleave', () => {
+          const activeLink = document.querySelector('.apple-nav-link.active');
+          if (activeLink) movePillTo(activeLink);
+          else applePill.style.opacity = '0';
+        });
+      }
+
+      // 2. Acordeão de FAQ
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const btn = item.querySelector('.faq-question-btn');
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          faqItems.forEach(i => {
+            i.classList.remove('open');
+            const icon = i.querySelector('.faq-toggle-icon');
+            if (icon) icon.textContent = '+';
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            const icon = item.querySelector('.faq-toggle-icon');
+            if (icon) icon.textContent = '−';
+          }
+        });
+      });
+
+      // 3. Abas laterais de FAQ
+      const tabBtns = document.querySelectorAll('.faq-tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // 4. Intersection Observer para animações de rolagem
+      const observerOptions = {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      };
+
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(element => {
+        scrollObserver.observe(element);
+      });
+    });
+  </script>
+</body>
+</html>
